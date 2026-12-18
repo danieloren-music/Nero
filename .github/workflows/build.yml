@@ -1,0 +1,19 @@
+name: Build Nero
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+      - name: Build VST3
+        run: cmake --build build --config Release --target Nero_VST3 --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nero-VST3-Windows
+          path: build/Nero_artefacts/Release/VST3/Nero.vst3
